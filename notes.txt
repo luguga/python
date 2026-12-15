@@ -1,0 +1,3 @@
+1. O problema real: "Em ambientes com dezenas de pipelines no Databricks/AWS, o time perde muito tempo fazendo triagem manual de logs de erro (OOM, Schema Drift, falha de permissão)."
+2. A solução: "Criei um agente em Python integrado ao webhook de falha dos Workflows/Step Functions que lê o log + código do repositório, usa Pydantic para forçar uma saída estruturada (JSON) com temperatura baixa (0.1) para evitar alucinações, e já entrega o diagnóstico e o snippet de correção."
+3. Governança e FinOps: "Para não estourar tokens nem vazar dados sensíveis (PII), o script envia apenas os metadados de schema e o stack trace, nunca amostras dos dados da tabela."
